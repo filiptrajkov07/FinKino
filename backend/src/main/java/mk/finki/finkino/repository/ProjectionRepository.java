@@ -12,7 +12,7 @@ import java.util.List;
 public interface ProjectionRepository extends JpaRepository<Projection,Long> {
 
     List<Projection> findByMovieId(Long movieId);
-
+    List<Projection> findAllByOrderByDateAscStartTimeAsc();
     @Query(value="SELECT COALESCE(MAX(projection_id),0) + 1 FROM projections",
     nativeQuery = true)
     Long nextId();

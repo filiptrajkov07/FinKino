@@ -32,7 +32,9 @@ public class ProjectionService {
     public List<Projection> findByMovie(Long movieId){
         return projectionRepository.findByMovieId(movieId);
     }
-
+    public List<Projection> findAll() {
+        return projectionRepository.findAllByOrderByDateAscStartTimeAsc();
+    }
     @Transactional
     public Projection create(CreateProjectionRequest req){
         Movie movie=movieRepository.findById(req.movieId())

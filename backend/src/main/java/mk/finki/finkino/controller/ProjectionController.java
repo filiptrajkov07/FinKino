@@ -18,7 +18,10 @@ public class ProjectionController {
         this.projectionService = projectionService;
         this.seatService = seatService;                             // NEW
     }
-
+    @GetMapping("/api/projections")
+    public List<Projection> getAll() {
+        return projectionService.findAll();
+    }
     @GetMapping("/api/movies/{movieId}/projections")
     public List<Projection> getByMovie(@PathVariable Long movieId) {
         return projectionService.findByMovie(movieId);

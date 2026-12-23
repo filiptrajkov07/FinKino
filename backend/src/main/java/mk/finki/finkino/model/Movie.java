@@ -1,9 +1,9 @@
 package mk.finki.finkino.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name="movies")
@@ -24,6 +24,7 @@ public class Movie {
 
     @Column(name="user_id")
     private Long adminId;
+
 
     public Movie() {
     }
@@ -75,4 +76,14 @@ public class Movie {
     public void setAdminId(Long adminId) {
         this.adminId = adminId;
     }
+
+    @ManyToMany
+    @JoinTable(name = "has_genre",
+            joinColumns = @JoinColumn(name = "movie_id"),
+            inverseJoinColumns = @JoinColumn(name = "genre_id"))
+    private List<Genre> genres = new ArrayList<>();
+
+    public List<Genre> getGenres() { return genres; }
+    public void setGenres(List<Genre> genres) { this.genres = genres; }
+
 }

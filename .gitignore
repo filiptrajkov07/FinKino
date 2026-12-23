@@ -3,3 +3,6 @@
 *.iml
 *.tgz
 backend/target/
+backend/src/main/resources/application.properties
+run.log
+screenshots/
